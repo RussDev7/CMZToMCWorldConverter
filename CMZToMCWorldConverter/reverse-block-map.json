@@ -1,0 +1,128 @@
+{
+  // Default Minecraft block used if a CMZ block is not listed below.
+  "DefaultBlock": "minecraft:air",
+
+  // CastleMiner Z block enum/name -> Minecraft Java block-state mapping.
+  // These are intentionally basic Minecraft equivalents so every CMZ block has a usable fallback.
+  "Mappings": {
+    "Empty": "minecraft:air",
+
+    "Dirt": "minecraft:dirt",
+    "Grass": "minecraft:grass_block",
+    "Sand": "minecraft:sand",
+    "Rock": "minecraft:stone",
+    "Bedrock": "minecraft:bedrock",
+    "Snow": "minecraft:snow_block",
+    "Ice": "minecraft:ice",
+
+    "GoldOre": "minecraft:gold_ore",
+    "IronOre": "minecraft:iron_ore",
+    "CopperOre": "minecraft:copper_ore",
+    "CoalOre": "minecraft:coal_ore",
+    "DiamondOre": "minecraft:diamond_ore",
+
+    "SurfaceLava": "minecraft:lava",
+    "DeepLava": "minecraft:lava",
+
+    "Log": "minecraft:oak_log[axis=y]",
+    "Leaves": "minecraft:oak_leaves[persistent=true]",
+    "Wood": "minecraft:oak_planks",
+
+    "BloodStone": "minecraft:netherrack",
+    "SpaceRock": "minecraft:end_stone",
+    "SpaceRockInventory": "minecraft:end_stone",
+
+    "IronWall": "minecraft:iron_block",
+    "CopperWall": "minecraft:copper_block",
+    "GoldenWall": "minecraft:gold_block",
+    "DiamondWall": "minecraft:diamond_block",
+
+    "Lantern": "minecraft:waxed_copper_bulb[lit=true]",
+    "FixedLantern": "minecraft:waxed_copper_bulb[lit=true]",
+    "LanternFancy": "minecraft:redstone_lamp[lit=true]",
+
+    "Torch": "minecraft:torch",
+    "TorchPOSX": "minecraft:wall_torch[facing=east]",
+    "TorchNEGZ": "minecraft:wall_torch[facing=north]",
+    "TorchNEGX": "minecraft:wall_torch[facing=west]",
+    "TorchPOSZ": "minecraft:wall_torch[facing=south]",
+    "TorchPOSY": "minecraft:torch",
+    "TorchNEGY": "minecraft:torch",
+
+    "Crate": "minecraft:chest[facing=north,type=single,waterlogged=false]",
+    "CrateStone": "minecraft:chest[facing=north,type=single,waterlogged=false]",
+    "CrateCopper": "minecraft:chest[facing=north,type=single,waterlogged=false]",
+    "CrateIron": "minecraft:chest[facing=north,type=single,waterlogged=false]",
+    "CrateGold": "minecraft:chest[facing=north,type=single,waterlogged=false]",
+    "CrateDiamond": "minecraft:chest[facing=north,type=single,waterlogged=false]",
+    "CrateBloodstone": "minecraft:chest[facing=north,type=single,waterlogged=false]",
+    "CrateSafe": "minecraft:iron_block",
+
+    "NormalLowerDoorClosedZ": "minecraft:oak_door[facing=north,half=lower,hinge=left,open=false,powered=false]",
+    "NormalLowerDoorClosedX": "minecraft:oak_door[facing=east,half=lower,hinge=left,open=false,powered=false]",
+    "NormalLowerDoor": "minecraft:oak_door[facing=north,half=lower,hinge=left,open=true,powered=false]",
+    "NormalUpperDoorClosed": "minecraft:oak_door[facing=north,half=upper,hinge=left,open=false,powered=false]",
+    "NormalLowerDoorOpenZ": "minecraft:oak_door[facing=north,half=lower,hinge=left,open=true,powered=false]",
+    "NormalLowerDoorOpenX": "minecraft:oak_door[facing=east,half=lower,hinge=left,open=true,powered=false]",
+    "NormalUpperDoorOpen": "minecraft:oak_door[facing=north,half=upper,hinge=left,open=true,powered=false]",
+
+    "StrongLowerDoorClosedZ": "minecraft:iron_door[facing=north,half=lower,hinge=left,open=false,powered=false]",
+    "StrongLowerDoorClosedX": "minecraft:iron_door[facing=east,half=lower,hinge=left,open=false,powered=false]",
+    "StrongLowerDoor": "minecraft:iron_door[facing=north,half=lower,hinge=left,open=true,powered=false]",
+    "StrongUpperDoorClosed": "minecraft:iron_door[facing=north,half=upper,hinge=left,open=false,powered=false]",
+    "StrongLowerDoorOpenZ": "minecraft:iron_door[facing=north,half=lower,hinge=left,open=true,powered=false]",
+    "StrongLowerDoorOpenX": "minecraft:iron_door[facing=east,half=lower,hinge=left,open=true,powered=false]",
+    "StrongUpperDoorOpen": "minecraft:iron_door[facing=north,half=upper,hinge=left,open=true,powered=false]",
+
+    "TNT": "minecraft:tnt",
+    "C4": "minecraft:tnt",
+    "BombBlock": "minecraft:tnt",
+    "Slime": "minecraft:slime_block",
+
+    "GlassBasic": "minecraft:glass",
+    "GlassIron": "minecraft:glass",
+    "GlassStrong": "minecraft:glass",
+    "GlassMystery": "minecraft:glass",
+
+    "SpawnPointBasic": "minecraft:white_wool",
+    "SpawnPointBuilder": "minecraft:orange_wool",
+    "SpawnPointCombat": "minecraft:red_wool",
+    "SpawnPointExplorer": "minecraft:lime_wool",
+
+    "TurretBlock": "minecraft:dispenser[facing=north,triggered=false]",
+    "LootBlock": "minecraft:barrel[facing=up,open=false]",
+    "LuckyLootBlock": "minecraft:barrel[facing=up,open=false]",
+
+    "EnemySpawnOn": "minecraft:spawner",
+    "EnemySpawnOff": "minecraft:spawner",
+    "EnemySpawnRareOn": "minecraft:spawner",
+    "EnemySpawnRareOff": "minecraft:spawner",
+    "EnemySpawnAltar": "minecraft:obsidian",
+
+    "TeleportStation": "minecraft:end_portal_frame[eye=false,facing=north]",
+    "CraftingStation": "minecraft:crafting_table",
+    "HellForge": "minecraft:furnace[facing=north,lit=false]",
+
+    "AlienSpawnOn": "minecraft:spawner",
+    "AlienSpawnOff": "minecraft:spawner",
+    "HellSpawnOn": "minecraft:spawner",
+    "HellSpawnOff": "minecraft:spawner",
+    "BossSpawnOn": "minecraft:spawner",
+    "BossSpawnOff": "minecraft:spawner",
+
+    "EnemySpawnDim": "minecraft:spawner",
+    "EnemySpawnRareDim": "minecraft:spawner",
+    "AlienSpawnDim": "minecraft:spawner",
+    "HellSpawnDim": "minecraft:spawner",
+    "BossSpawnDim": "minecraft:spawner",
+    "AlienHordeOn": "minecraft:spawner",
+    "AlienHordeOff": "minecraft:spawner",
+    "AlienHordeDim": "minecraft:spawner",
+
+    "NumberOfBlocks": "minecraft:air",
+    "Uninitialized": "minecraft:air",
+
+    // Numeric fallback aliases.
+    "94": "minecraft:air"
+  }
+}

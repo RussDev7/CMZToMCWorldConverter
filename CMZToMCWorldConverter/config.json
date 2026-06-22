@@ -1,0 +1,88 @@
+{
+  // ---------------------------------------------------------------------------
+  // CMZToMCWorldConverter configuration
+  // ---------------------------------------------------------------------------
+  // Converts saved CastleMiner Z chunk .dat files into a Minecraft Java Anvil world.
+  // This exports saved/modified CMZ blocks. It does not recreate untouched procedural
+  // CMZ terrain unless that terrain exists as saved chunk delta entries.
+  // ---------------------------------------------------------------------------
+
+  // Input should point to a specific CMZ world folder containing world.info and X...Y-64Z....dat files.
+  // Example:
+  // C:/Users/<you>/AppData/Local/CastleMinerZ/<SteamID>/Worlds/<WorldGuid>
+  "InputCmzWorldFolder": "C:/Users/John/AppData/Local/CastleMinerZ/76561198296842857/Worlds/00000000-0000-0000-0000-000000000000",
+
+  // Output Minecraft Java save folder. The converter creates level.dat, session.lock, and region/*.mca.
+  "OutputMinecraftWorld": "C:/Users/John/AppData/Roaming/.minecraft/saves/Converted-CMZ-World",
+
+  // CMZ block -> Minecraft block-state map.
+  "ReverseBlockMap": "reverse-block-map.json",
+
+  "CastleMinerZ": {
+    // Vertical mapping.
+    // This says CMZ Y -64 becomes Minecraft Y 60.
+    // Therefore CMZ Y -64..63 becomes Minecraft Y 60..187.
+    "VerticalMapping": {
+      "CmzY": -64,
+      "MinecraftY": 0
+    },
+
+    // Steam CMZ saves use MD5(SteamID + "CMZ778") as the SaveDevice key.
+    // Leave this true when your input path contains .../CastleMinerZ/<SteamID>/Worlds/<WorldGuid>.
+    "InferSaveDeviceSteamIdFromInputPath": true,
+
+    // Optional explicit numeric SteamID. Leave blank to infer from the input path.
+    "SaveDeviceSteamId": "",
+
+    // Last-resort fallback for old/non-Steam saves only. Steam users should leave this false.
+    "UseCommonSaveDeviceKey": false,
+
+    // true lets the converter also read raw, unwrapped chunk files from test/staging tools.
+    "AllowRawChunkFiles": true
+  },
+
+  "Minecraft": {
+    "WorldName": "Converted CMZ World",
+
+    // Default target is a modern Java data version. You can adjust this if you target a specific version.
+    "DataVersion": 3700,
+    "ChunkStatus": "minecraft:full",
+    "DefaultBiome": "minecraft:plains",
+
+    "SpawnX": 8,
+    "SpawnY": 80,
+    "SpawnZ": -8,
+
+    "CreativeMode": true,
+    "AllowCommands": true,
+    "Seed": 0,
+
+    // Deletes the output Minecraft world folder before writing.
+    "ClearOutputFolder": true
+  },
+
+  "Placement": {
+    // Optional horizontal offset applied to Minecraft output coordinates.
+    "OffsetX": 0,
+    "OffsetZ": 0
+  },
+
+  "Conversion": {
+    // Minecraft sections default to air, so skipping air keeps files smaller.
+    "SkipAirBlocks": true,
+
+    // false = unknown CMZ IDs use reverse-block-map DefaultBlock.
+    // true  = unknown CMZ IDs are not written.
+    "SkipUnknownBlocks": false,
+
+    // true = skip unreadable/corrupt chunk files and continue.
+    "SkipUnreadableChunks": true,
+
+    // Writes cmz-to-mc-world.unmapped.txt in the output world if missing mappings are found.
+    "WriteUnmappedReport": true,
+
+    // Maximum queued Minecraft chunks held in memory before streaming to .mca files.
+    // Lower values reduce memory usage for very large exports.
+    "MaxQueuedMinecraftChunks": 256
+  }
+}
